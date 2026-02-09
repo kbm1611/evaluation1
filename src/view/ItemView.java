@@ -31,6 +31,7 @@ public class ItemView {
                 else{ System.out.println("[경고]없는 기능의 번호입니다."); }
             }catch ( InputMismatchException e2 ){
                 System.out.println("[경고]잘못된 입력 방식 입니다. 다시 입력해주세요.");
+                scan = new Scanner( System.in );
             } catch ( Exception e ){
                 System.out.println("[시스템오류]알 수 없는 오류, 관리자에게 문의");
             }
@@ -88,6 +89,7 @@ public class ItemView {
             else {System.out.println("[경고]물품 수정 실패"); }
         }else{
             System.out.println("[경고]물품 수정 실패.");
+
         }
     }
 
