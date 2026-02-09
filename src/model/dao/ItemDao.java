@@ -71,12 +71,16 @@ public class ItemDao {
     //비밀번호와 제품이 일치하는 비밀번호가 있는지 확인하는 기능
     public boolean isItem(String password, int ino){
         try{
-            String sql = "select * from items where password = ? AND ino = ? ";
+            String sql = "select COUNT(*) from items where password = ? AND ino = ? ";
             PreparedStatement ps = conn.prepareStatement( sql );
 
             ps.setString(1, password); ps.setInt(2, ino);
 
-            int count = ps.executeUpdate();
+            ResultSet rs = ps.executeQuery();
+            int count = 0;
+            while( rs.next() ){
+                count++;
+            }
             if( count == 1){ return true; }
             else{ return false; }
         }catch ( SQLException e ){
